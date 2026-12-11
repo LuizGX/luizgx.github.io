@@ -24,9 +24,43 @@ export const siteConfig = {
       skills: ["Astro", "Tailwind CSS", "TypeScript"],
     },
   ],
-  // Add entries to show the Experience and Education sections, e.g.
-  // { company: "Company", title: "Developer", dateRange: "2024 - Present", bullets: ["..."] }
-  experience: [] as { company: string; title: string; dateRange: string; bullets: string[] }[],
-  // { school: "University", degree: "B.Sc. Computer Science", dateRange: "2020 - 2024", achievements: ["..."] }
-  education: [] as { school: string; degree: string; dateRange: string; achievements: string[] }[],
+  experience: [
+    {
+      company: "QAT Global",
+      title: "Programmer Analyst",
+      dateRange: "2021 - 2025",
+      bullets: [
+        "Maintained and evolved a multinational requirements management system (Jama Software).",
+        "Migrated legacy ExtJS code to ReactJS with a focus on responsive design.",
+        "Built reusable components for an internal framework using ReactJS and Storybook.",
+        "Created and maintained RESTful APIs in Java.",
+        "Wrote unit and integration tests with Jasmine and Karma on the front end and JUnit on the back end.",
+        "Automated CI/CD pipelines for builds, tests and deployments.",
+        "Applied front-end best practices (CSS BEM, pull requests, code reviews) and gave technical presentations (desk reviews) in English to the U.S. team.",
+      ],
+    },
+    {
+      company: "Oficina5",
+      title: "Trainee",
+      dateRange: "2019",
+      bullets: [
+        "Developed an Ionic app for registering underprivileged children, used by volunteers across Brazil.",
+        "Developed a Flutter IoT app for real-time monitoring of industrial machines, with Firebase notifications and support for both internet and intranet environments.",
+      ],
+    },
+  ],
+  education: [
+    {
+      school: "Federal Institute of Triângulo Mineiro (IFTM)",
+      degree: "Associate Degree in Systems Analysis and Development",
+      dateRange: "2018 - 2021",
+      achievements: [] as string[],
+    },
+    {
+      school: "Federal Institute of Triângulo Mineiro (IFTM)",
+      degree: "Bachelor's in Computer Engineering",
+      dateRange: "2015 - 2018 (not completed)",
+      achievements: [] as string[],
+    },
+  ],
 };
