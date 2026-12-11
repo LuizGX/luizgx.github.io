@@ -4,21 +4,9 @@ const siteConfig = getConfig(Astro.currentLocale);
 const t = siteConfig.ui;
 import ThemeToggle from "./ThemeToggle.astro";
 import LangSwitch from "./LangSwitch.astro";
+import { getNavLinks } from "../navLinks";
 
-const hasProjects = siteConfig.projects && siteConfig.projects.length > 0;
-const hasExperience = siteConfig.experience && siteConfig.experience.length > 0;
-const hasEducation = siteConfig.education && siteConfig.education.length > 0;
-const { email, linkedin, github } = siteConfig.social;
-const hasContact = Boolean(email || linkedin || github);
-
-const links = [
-  { href: "#hero", label: t.home, show: true },
-  { href: "#about", label: t.about, show: true },
-  { href: "#projects", label: t.projects, show: hasProjects },
-  { href: "#experience", label: t.experience, show: hasExperience },
-  { href: "#education", label: t.education, show: hasEducation },
-  { href: "#contact", label: t.contact, show: hasContact },
-].filter((l) => l.show);
+const links = getNavLinks(siteConfig);
 ---
 
 <header
