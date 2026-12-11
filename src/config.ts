@@ -12,6 +12,8 @@ export const siteConfig = {
   } as { github?: string; email?: string; linkedin?: string; twitter?: string },
   aboutMe:
     "I'm a developer who enjoys turning ideas into real products, from the first sketch to deployment. I like learning new tools, writing maintainable code and solving practical problems.",
+  contactMessage:
+    "I'm open to new opportunities, freelance work and collaborations. Whether you have a question or just want to say hi, my inbox is always open.",
   skills: ["JavaScript", "TypeScript", "React", "Node.js", "Python", "Git"],
   projects: [
     {
