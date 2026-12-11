@@ -64,3 +64,11 @@ export const siteConfig = {
     },
   ],
 };
+
+// Brand colours for the social icons (hero, contact cards, footer).
+export const socialColors = {
+  email: "#EA4335",
+  linkedin: "#0A66C2",
+  twitter: "#000000",
+  github: "#24292F",
+};

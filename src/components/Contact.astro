@@ -1,5 +1,5 @@
 ---
-import { siteConfig } from "../config";
+import { siteConfig, socialColors } from "../config";
 
 const { email, linkedin, github } = siteConfig.social;
 const hasContact = Boolean(email || linkedin || github);
@@ -11,6 +11,7 @@ const channels = [
   email && {
     label: "Email",
     value: email,
+    color: socialColors.email,
     href: `mailto:${email}`,
     external: false,
     icon: [
@@ -21,6 +22,7 @@ const channels = [
   linkedin && {
     label: "LinkedIn",
     value: handle(linkedin),
+    color: socialColors.linkedin,
     href: linkedin,
     external: true,
     icon: [
@@ -34,6 +36,7 @@ const channels = [
   github && {
     label: "GitHub",
     value: handle(github),
+    color: socialColors.github,
     href: github,
     external: true,
     icon: [
@@ -45,6 +48,7 @@ const channels = [
   value: string;
   href: string;
   external: boolean;
+  color: string;
   icon: string[];
 }[];
 ---
@@ -88,7 +92,10 @@ const channels = [
                 {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 class="group flex items-center gap-4 p-4 sm:p-5 bg-gray-50 rounded-xl border border-gray-200 transition-all duration-300 hover:bg-white hover:shadow-xl hover:border-gray-300 hover:-translate-y-1"
               >
-                <span class="flex-none w-11 h-11 flex items-center justify-center bg-gray-900 rounded-full text-white transition-colors duration-300 group-hover:bg-gray-700">
+                <span
+                  class="flex-none w-11 h-11 flex items-center justify-center rounded-full text-white shadow-sm transition-transform duration-300 group-hover:scale-110"
+                  style={`background-color: ${c.color}`}
+                >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 24 24"

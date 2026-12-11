@@ -1,5 +1,5 @@
 ---
-import { siteConfig } from "../config";
+import { siteConfig, socialColors } from "../config";
 
 const hasProjects = siteConfig.projects && siteConfig.projects.length > 0;
 const hasExperience = siteConfig.experience && siteConfig.experience.length > 0;
@@ -23,7 +23,8 @@ const hasEducation = siteConfig.education && siteConfig.education.length > 0;
           <a
             href={`mailto:${siteConfig.social.email}`}
             aria-label="Email"
-            class="text-gray-600 transition-colors duration-300 hover:text-[var(--accent-color)]"
+            class="inline-flex p-2 -m-2 rounded-full text-[var(--brand)] transition-colors duration-300 hover:bg-[var(--brand)] hover:text-white focus-visible:bg-[var(--brand)] focus-visible:text-white"
+            style={`--brand: ${socialColors.email}`}
             style={`--accent-color: ${siteConfig.accentColor}`}
           >
             <svg
@@ -52,7 +53,8 @@ const hasEducation = siteConfig.education && siteConfig.education.length > 0;
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            class="text-gray-600 transition-colors duration-300 hover:text-[var(--accent-color)]"
+            class="inline-flex p-2 -m-2 rounded-full text-[var(--brand)] transition-colors duration-300 hover:bg-[var(--brand)] hover:text-white focus-visible:bg-[var(--brand)] focus-visible:text-white"
+            style={`--brand: ${socialColors.linkedin}`}
             style={`--accent-color: ${siteConfig.accentColor}`}
           >
             <svg
@@ -80,7 +82,8 @@ const hasEducation = siteConfig.education && siteConfig.education.length > 0;
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Twitter"
-            class="text-gray-600 transition-colors duration-300 hover:text-[var(--accent-color)]"
+            class="inline-flex p-2 -m-2 rounded-full text-[var(--brand)] transition-colors duration-300 hover:bg-[var(--brand)] hover:text-white focus-visible:bg-[var(--brand)] focus-visible:text-white"
+            style={`--brand: ${socialColors.twitter}`}
             style={`--accent-color: ${siteConfig.accentColor}`}
           >
             <svg
@@ -106,7 +109,8 @@ const hasEducation = siteConfig.education && siteConfig.education.length > 0;
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            class="text-gray-600 transition-colors duration-300 hover:text-[var(--accent-color)]"
+            class="inline-flex p-2 -m-2 rounded-full text-[var(--brand)] transition-colors duration-300 hover:bg-[var(--brand)] hover:text-white focus-visible:bg-[var(--brand)] focus-visible:text-white"
+            style={`--brand: ${socialColors.github}`}
             style={`--accent-color: ${siteConfig.accentColor}`}
           >
             <svg

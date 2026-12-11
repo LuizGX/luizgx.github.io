@@ -1,5 +1,5 @@
 ---
-import { siteConfig } from "../config";
+import { siteConfig, socialColors } from "../config";
 ---
 
 <div
@@ -158,7 +158,8 @@ import { siteConfig } from "../config";
         <a
           href={`mailto:${siteConfig.social.email}`}
           aria-label="Email"
-          class="transition-colors duration-300 hover:text-[var(--accent-color)]"
+          class="inline-flex p-2 -m-2 rounded-full text-[var(--brand)] transition-colors duration-300 hover:bg-[var(--brand)] hover:text-white focus-visible:bg-[var(--brand)] focus-visible:text-white"
+          style={`--brand: ${socialColors.email}`}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -186,7 +187,8 @@ import { siteConfig } from "../config";
           target="_blank"
           rel="noopener noreferrer"
           aria-label="LinkedIn"
-          class="transition-colors duration-300 hover:text-[var(--accent-color)]"
+          class="inline-flex p-2 -m-2 rounded-full text-[var(--brand)] transition-colors duration-300 hover:bg-[var(--brand)] hover:text-white focus-visible:bg-[var(--brand)] focus-visible:text-white"
+          style={`--brand: ${socialColors.linkedin}`}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -219,7 +221,8 @@ import { siteConfig } from "../config";
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Twitter"
-          class="transition-colors duration-300 hover:text-[var(--accent-color)]"
+          class="inline-flex p-2 -m-2 rounded-full text-[var(--brand)] transition-colors duration-300 hover:bg-[var(--brand)] hover:text-white focus-visible:bg-[var(--brand)] focus-visible:text-white"
+          style={`--brand: ${socialColors.twitter}`}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -249,7 +252,8 @@ import { siteConfig } from "../config";
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub"
-          class="transition-colors duration-300 hover:text-[var(--accent-color)]"
+          class="inline-flex p-2 -m-2 rounded-full text-[var(--brand)] transition-colors duration-300 hover:bg-[var(--brand)] hover:text-white focus-visible:bg-[var(--brand)] focus-visible:text-white"
+          style={`--brand: ${socialColors.github}`}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
