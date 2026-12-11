@@ -25,6 +25,7 @@ const links = [
   id="header"
   data-open-label={t.openMenu}
   data-close-label={t.closeMenu}
+  style={`--accent-color: ${siteConfig.accentColor}`}
   class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
 >
   <!-- Desktop -->
@@ -35,7 +36,8 @@ const links = [
           <li>
             <a
               href={l.href}
-              class="text-gray-700 hover:text-black transition-colors font-medium"
+              data-nav-link
+              class="nav-link relative text-gray-700 hover:text-black transition-colors font-medium"
             >
               {l.label}
             </a>
@@ -97,7 +99,8 @@ const links = [
           <li>
             <a
               href={l.href}
-              class="block px-6 py-4 text-lg font-medium text-gray-800 hover:bg-gray-50 hover:text-black transition-colors"
+              data-nav-link
+              class="mobile-link block px-6 py-4 text-lg font-medium text-gray-800 hover:bg-gray-50 hover:text-black transition-colors"
             >
               {l.label}
             </a>
@@ -160,6 +163,47 @@ const links = [
   );
   syncThemeButtons();
 
+  // Scroll spy: mark the menu link of the section currently in view.
+  const navLinks = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]"),
+  );
+  const sections = Array.from(new Set(navLinks.map((a) => a.hash.slice(1))))
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => el !== null);
+  let currentId = "";
+  const setActive = (id: string) => {
+    if (id === currentId) return;
+    currentId = id;
+    navLinks.forEach((a) =>
+      a.hash === `#${id}`
+        ? a.setAttribute("aria-current", "location")
+        : a.removeAttribute("aria-current"),
+    );
+    // Keep the address bar in step (#about, #experience, ...) without adding
+    // history entries; the top section shows the bare URL.
+    const hash = id === sections[0].id ? "" : `#${id}`;
+    if (location.hash !== hash) {
+      try {
+        history.replaceState(history.state, "", `${location.pathname}${location.search}${hash}`);
+      } catch {}
+    }
+  };
+  const spy = () => {
+    if (!sections.length) return;
+    // A section is "current" once its top passes 35% down the viewport.
+    const line = window.innerHeight * 0.35;
+    let id = sections[0].id;
+    for (const s of sections) if (s.getBoundingClientRect().top <= line) id = s.id;
+    // At the very bottom, the last section wins even if it is short.
+    const atBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    if (atBottom) id = sections[sections.length - 1].id;
+    setActive(id);
+  };
+  window.addEventListener("scroll", spy, { passive: true });
+  window.addEventListener("resize", spy);
+  spy();
+
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") setOpen(false);
   });
@@ -171,5 +215,38 @@ const links = [
 <style>
   html {
     scroll-behavior: smooth;
+  }
+
+  /* Scroll spy: underline slides in under the current section's link. */
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent-text, var(--accent-color));
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
+  }
+  .nav-link[aria-current="location"] {
+    color: var(--color-black);
+  }
+  .nav-link[aria-current="location"]::after {
+    transform: scaleX(1);
+  }
+  .mobile-link[aria-current="location"] {
+    color: var(--accent-text, var(--accent-color));
+    background: var(--color-gray-50);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .nav-link::after {
+      transition: none;
+    }
   }
 </style>
