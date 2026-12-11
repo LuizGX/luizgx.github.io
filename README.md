@@ -2,6 +2,8 @@
 
 My developer portfolio, built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com), based on the [DevPortfolio template](https://github.com/RyanFitzgerald/devportfolio) by Ryan Fitzgerald (MIT, see `LICENSE-template.md`).
 
+Technology logos in `src/icons/` come from [Devicon](https://github.com/devicons/devicon) (MIT, see `src/icons/LICENSE-devicon`). The logos themselves are trademarks of their respective owners and are used here only to name the technologies.
+
 Live site: https://luizgx.github.io/
 
 ## Editing
