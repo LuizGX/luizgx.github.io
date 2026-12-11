@@ -21,7 +21,17 @@ const shared = {
   skills: ["React", "Java", "Figma", "JavaScript", "Node.js", "Flutter"],
 };
 
-type Project = { name: string; description: string; link?: string; skills: string[] };
+type Project = {
+  name: string;
+  description: string;
+  link?: string;
+  skills: string[];
+  /** Year it was made, as shown on the card, e.g. "2019". */
+  date?: string;
+  /** File name in src/assets/projects/, e.g. "damas-ionic.png". */
+  image?: string;
+  imageAlt?: string;
+};
 type Job = { company: string; title: string; dateRange: string; bullets: string[] };
 type School = { school: string; degree: string; dateRange: string; achievements: string[] };
 
@@ -35,11 +45,14 @@ const content = {
       "I'm open to new full-time opportunities and collaborations. If you have a question or just want to say hi, feel free to reach out. My inbox is always open.",
     projects: [
       {
-        name: "Portfolio",
+        name: "Checkers Game",
+        date: "2019",
         description:
-          "This site: a personal portfolio built with Astro and Tailwind CSS, deployed to GitHub Pages with GitHub Actions.",
-        link: "https://github.com/LuizGX/LuizGX.github.io",
-        skills: ["Astro", "Tailwind CSS", "TypeScript"],
+          "Two-player checkers game for mobile, built with Ionic and Angular. Tapping a piece highlights its possible moves, players take turns, and pieces capture by jumping over the opponent's.",
+        link: "https://github.com/LuizGX/damas_Ionic",
+        skills: ["Ionic", "Angular", "TypeScript"],
+        image: "damas-ionic.png",
+        imageAlt: "Checkers board with blue pieces at the top and red pieces at the bottom",
       },
     ] as Project[],
     experience: [
@@ -112,11 +125,14 @@ const content = {
       "Estou aberto a novas oportunidades em tempo integral e a colaborações. Se você tiver alguma dúvida ou só quiser dar um oi, fique à vontade para entrar em contato. Minha caixa de entrada está sempre aberta.",
     projects: [
       {
-        name: "Portfólio",
+        name: "Jogo de Damas",
+        date: "2019",
         description:
-          "Este site: um portfólio pessoal feito com Astro e Tailwind CSS, publicado no GitHub Pages com GitHub Actions.",
-        link: "https://github.com/LuizGX/LuizGX.github.io",
-        skills: ["Astro", "Tailwind CSS", "TypeScript"],
+          "Jogo de damas para dois jogadores em dispositivos móveis, feito com Ionic e Angular. Ao tocar em uma peça, os movimentos possíveis são destacados; os jogadores alternam as jogadas e capturam peças adversárias pulando sobre elas.",
+        link: "https://github.com/LuizGX/damas_Ionic",
+        skills: ["Ionic", "Angular", "TypeScript"],
+        image: "damas-ionic.png",
+        imageAlt: "Tabuleiro de damas com peças azuis em cima e vermelhas embaixo",
       },
     ] as Project[],
     experience: [
