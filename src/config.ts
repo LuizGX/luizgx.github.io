@@ -25,6 +25,8 @@ type Project = {
   name: string;
   description: string;
   link?: string;
+  /** Playable/live version, opened in a new tab from a "Play" button. */
+  demo?: string;
   skills: string[];
   /** Year it was made, as shown on the card, e.g. "2019". */
   date?: string;
@@ -50,6 +52,7 @@ const content = {
         description:
           "Two-player checkers game for mobile, built with Ionic and Angular. Tapping a piece highlights its possible moves, players take turns, and pieces capture by jumping over the opponent's.",
         link: "https://github.com/LuizGX/damas_Ionic",
+        demo: "https://luizgx.github.io/damas_Ionic/",
         skills: ["Ionic", "Angular", "TypeScript"],
         image: "damas-ionic.png",
         imageAlt: "Checkers board with blue pieces at the top and red pieces at the bottom",
@@ -113,6 +116,9 @@ const content = {
       toNight: "Switch to night mode",
       toDay: "Switch to day mode",
       language: "Language",
+      play: "Play",
+      code: "Code",
+      newTab: "opens in a new tab",
     },
   },
 
@@ -130,6 +136,7 @@ const content = {
         description:
           "Jogo de damas para dois jogadores em dispositivos móveis, feito com Ionic e Angular. Ao tocar em uma peça, os movimentos possíveis são destacados; os jogadores alternam as jogadas e capturam peças adversárias pulando sobre elas.",
         link: "https://github.com/LuizGX/damas_Ionic",
+        demo: "https://luizgx.github.io/damas_Ionic/",
         skills: ["Ionic", "Angular", "TypeScript"],
         image: "damas-ionic.png",
         imageAlt: "Tabuleiro de damas com peças azuis em cima e vermelhas embaixo",
@@ -193,6 +200,9 @@ const content = {
       toNight: "Mudar para o modo noturno",
       toDay: "Mudar para o modo diurno",
       language: "Idioma",
+      play: "Jogar",
+      code: "Código",
+      newTab: "abre em uma nova aba",
     },
   },
 };

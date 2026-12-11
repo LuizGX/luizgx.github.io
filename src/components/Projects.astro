@@ -32,8 +32,11 @@ const hasProjects = siteConfig.projects && siteConfig.projects.length > 0;
           <div class="lg:col-span-8">
             <div class="space-y-8">
               {siteConfig.projects.map((project, index) => {
-                const Component = project.link ? "a" : "div";
-                const linkProps = project.link
+                // With a demo, the card shows Play/Code buttons instead of
+                // being one big link (links can't be nested).
+                const wholeCardLink = project.link && !project.demo;
+                const Component = wholeCardLink ? "a" : "div";
+                const linkProps = wholeCardLink
                   ? {
                       href: project.link,
                       target: "_blank",
@@ -48,12 +51,12 @@ const hasProjects = siteConfig.projects && siteConfig.projects.length > 0;
                     <Component
                       {...linkProps}
                       class={`block relative p-4 sm:p-6 md:p-8 bg-gray-50 rounded-xl sm:rounded-2xl border border-gray-200 transition-all duration-300 ${
-                        project.link
+                        project.link || project.demo
                           ? "hover:bg-white hover:shadow-xl hover:border-gray-300 hover:-translate-y-1"
                           : ""
                       }`}
                     >
-                      {project.link && (
+                      {wholeCardLink && (
                         <div class="absolute top-4 right-4 sm:top-6 sm:right-6 md:top-8 md:right-8 w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 flex items-center justify-center bg-gray-900 rounded-full text-white transition-all duration-300 group-hover:bg-gray-700">
                           <svg
                             class="w-4 h-4 sm:w-4.5 sm:h-4.5 md:w-5 md:h-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -82,7 +85,8 @@ const hasProjects = siteConfig.projects && siteConfig.projects.length > 0;
                         />
                       )}
                       <div class="space-y-4 min-w-0">
-                        <div>
+                        <div class="flex flex-wrap sm:flex-nowrap items-start justify-between gap-x-4 gap-y-4">
+                        <div class="min-w-0">
                           <div class="flex items-center gap-2 text-sm font-mono">
                             <span style={`color: var(--accent-text, ${siteConfig.accentColor})`}>
                               0{index + 1}
@@ -98,9 +102,43 @@ const hasProjects = siteConfig.projects && siteConfig.projects.length > 0;
                             {project.name}
                           </h3>
                         </div>
+                        {project.demo && (
+                          <div class="flex gap-2 flex-none">
+                            <a
+                              href={project.demo}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`${t.play}: ${project.name} (${t.newTab})`}
+                              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full whitespace-nowrap text-[#fff] text-sm font-semibold transition-all duration-300 hover:opacity-90 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2"
+                              style={`background-color: ${siteConfig.accentColor}; outline-color: ${siteConfig.accentColor}`}
+                            >
+                              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M7 4v16l13 -8z" />
+                              </svg>
+                              {t.play}
+                            </a>
+                            {project.link && (
+                              <a
+                                href={project.link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`${t.code}: ${project.name} (${t.newTab})`}
+                                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full whitespace-nowrap border border-gray-300 text-gray-800 text-sm font-semibold transition-all duration-300 hover:border-gray-900 hover:text-black hover:-translate-y-0.5"
+                              >
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                  <path d="M7 8l-4 4l4 4" />
+                                  <path d="M17 8l4 4l-4 4" />
+                                  <path d="M14 4l-4 16" />
+                                </svg>
+                                {t.code}
+                              </a>
+                            )}
+                          </div>
+                        )}
+                        </div>
 
                         <p
-                          class={`text-base sm:text-lg text-gray-600 leading-relaxed ${project.link ? "pr-12 sm:pr-14 md:pr-16" : ""}`}
+                          class={`text-base sm:text-lg text-gray-600 leading-relaxed ${wholeCardLink ? "pr-12 sm:pr-14 md:pr-16" : ""}`}
                         >
                           {project.description}
                         </p>
