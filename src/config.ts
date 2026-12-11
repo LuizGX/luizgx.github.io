@@ -6,8 +6,8 @@ export const siteConfig = {
   // Leave any of these out to hide its icon.
   social: {
     github: "https://github.com/LuizGX",
-    // email: "you@example.com",
-    // linkedin: "https://linkedin.com/in/yourprofile",
+    email: "luizxvr@hotmail.com",
+    linkedin: "https://www.linkedin.com/in/luizgx/",
     // twitter: "https://x.com/yourhandle",
   } as { github?: string; email?: string; linkedin?: string; twitter?: string },
   aboutMe:
