@@ -11,10 +11,10 @@ export const siteConfig = {
     // twitter: "https://x.com/yourhandle",
   } as { github?: string; email?: string; linkedin?: string; twitter?: string },
   aboutMe:
-    "I'm a developer who enjoys turning ideas into real products, from the first sketch to deployment. I like learning new tools, writing maintainable code and solving practical problems.",
+    "Full-stack developer based in Uberlândia, Brazil, building software since 2019 on national and international projects. I'm proficient in ReactJS and Java and used to working in agile (Scrum) teams, maintaining and evolving enterprise systems with RESTful APIs, automated testing and CI/CD. I care about clean code, responsive design and collaboration in distributed teams. I speak Portuguese (native), English (fluent) and some French.",
   contactMessage:
     "I'm open to new opportunities, freelance work and collaborations. Whether you have a question or just want to say hi, my inbox is always open.",
-  skills: ["JavaScript", "TypeScript", "React", "Node.js", "Python", "Git"],
+  skills: ["React", "Angular", "ExtJS", "JavaScript", "HTML5", "CSS3", "SCSS", "Bootstrap", "Java", "Node.js", "Python", "Flutter", "Ionic", "Git", "CI/CD", "Figma"],
   projects: [
     {
       name: "Portfolio",
