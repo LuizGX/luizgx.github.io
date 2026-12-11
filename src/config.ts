@@ -1,7 +1,7 @@
 export const siteConfig = {
-  name: "Luiz",
-  title: "Software Developer",
-  description: "Portfolio website of Luiz",
+  name: "Luiz Gustavo",
+  title: "Mid-level Software Developer",
+  description: "Portfolio website of Luiz Gustavo",
   accentColor: "#1d4ed8",
   // Leave any of these out to hide its icon.
   social: {
