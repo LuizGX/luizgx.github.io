@@ -36,3 +36,10 @@ body {
 body {
   background-color: var(--color-white);
 }
+
+/* Day/night switch: soft cross-fade (View Transitions API). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: ease-in-out;
+}
