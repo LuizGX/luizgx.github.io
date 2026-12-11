@@ -70,5 +70,5 @@ export const socialColors = {
   email: "#EA4335",
   linkedin: "#0A66C2",
   twitter: "#000000",
-  github: "#24292F",
+  github: "var(--color-github)",
 };

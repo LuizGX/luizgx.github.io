@@ -1,5 +1,6 @@
 ---
 import { siteConfig } from "../config";
+import ThemeToggle from "./ThemeToggle.astro";
 
 const hasProjects = siteConfig.projects && siteConfig.projects.length > 0;
 const hasExperience = siteConfig.experience && siteConfig.experience.length > 0;
@@ -36,11 +37,15 @@ const links = [
           </li>
         ))
       }
+      <li>
+        <ThemeToggle class="text-gray-700 hover:text-black hover:bg-gray-100" />
+      </li>
     </ul>
   </nav>
 
   <!-- Mobile -->
-  <div class="md:hidden flex justify-end px-4 py-3">
+  <div class="md:hidden flex justify-end items-center gap-3 px-4 py-3">
+    <ThemeToggle class="w-11 h-11 bg-white text-gray-900 border border-gray-200 shadow-lg hover:bg-gray-100" />
     <button
       id="menu-toggle"
       type="button"
@@ -125,6 +130,25 @@ const links = [
   menu?.querySelectorAll("a").forEach((a) =>
     a.addEventListener("click", () => setOpen(false)),
   );
+  // Night mode toggle (initial theme is set by the inline script in <head>).
+  const syncThemeButtons = () => {
+    const dark = document.documentElement.classList.contains("dark");
+    document.querySelectorAll("[data-theme-toggle]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(dark));
+      b.setAttribute("aria-label", dark ? "Switch to day mode" : "Switch to night mode");
+    });
+  };
+  document.querySelectorAll("[data-theme-toggle]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const dark = document.documentElement.classList.toggle("dark");
+      try {
+        localStorage.setItem("theme", dark ? "dark" : "light");
+      } catch {}
+      syncThemeButtons();
+    }),
+  );
+  syncThemeButtons();
+
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") setOpen(false);
   });

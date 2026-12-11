@@ -42,7 +42,7 @@ const hasExperience = siteConfig.experience && siteConfig.experience.length > 0;
                         </h3>
                         <p
                           class="text-base sm:text-lg"
-                          style={`color: ${siteConfig.accentColor}`}
+                          style={`color: var(--accent-text, ${siteConfig.accentColor})`}
                         >
                           {exp.company}
                         </p>
