@@ -228,13 +228,42 @@ const links = [
     border-radius: 2px;
     background: var(--accent-text, var(--accent-color));
     transform: scaleX(0);
-    transition: transform 0.25s ease;
+    transition:
+      transform 0.25s ease,
+      opacity 0.25s ease;
   }
   .nav-link[aria-current="location"] {
     color: var(--color-black);
   }
   .nav-link[aria-current="location"]::after {
     transform: scaleX(1);
+  }
+  /* Hover / keyboard focus: a lighter preview of the underline. */
+  .nav-link:hover,
+  .nav-link:focus-visible {
+    color: var(--color-black);
+  }
+  .nav-link:not([aria-current="location"]):hover::after,
+  .nav-link:not([aria-current="location"]):focus-visible::after {
+    transform: scaleX(1);
+    opacity: 0.4;
+  }
+  .nav-link:focus-visible {
+    outline: none;
+  }
+
+  .mobile-link {
+    transition:
+      padding 0.2s ease,
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+  .mobile-link:hover,
+  .mobile-link:focus-visible {
+    padding-left: 1.875rem;
+    color: var(--accent-text, var(--accent-color));
+    background: var(--color-gray-50);
+    outline: none;
   }
   .mobile-link[aria-current="location"] {
     color: var(--accent-text, var(--accent-color));
@@ -245,7 +274,8 @@ const links = [
     html {
       scroll-behavior: auto;
     }
-    .nav-link::after {
+    .nav-link::after,
+    .mobile-link {
       transition: none;
     }
   }
