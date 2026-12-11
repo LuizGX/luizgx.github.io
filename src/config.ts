@@ -18,7 +18,7 @@ export const siteConfig = {
       name: "Portfolio",
       description:
         "This site: a personal portfolio built with Astro and Tailwind CSS, deployed to GitHub Pages with GitHub Actions.",
-      link: "https://github.com/LuizGX/portfolio",
+      link: "https://github.com/LuizGX/LuizGX.github.io",
       skills: ["Astro", "Tailwind CSS", "TypeScript"],
     },
   ],
