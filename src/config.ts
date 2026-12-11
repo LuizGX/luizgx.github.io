@@ -11,7 +11,7 @@ export const siteConfig = {
     // twitter: "https://x.com/yourhandle",
   } as { github?: string; email?: string; linkedin?: string; twitter?: string },
   aboutMe:
-    "Full-stack developer building software since 2019 on both national and international projects. I'm proficient in ReactJS and Java and used to working in agile (Scrum) teams, maintaining and evolving enterprise systems with RESTful APIs, automated testing and CI/CD. I care about clean code, responsive design and collaboration in distributed teams.\n\nProficient in Portuguese and English, with the ability to collaborate in multicultural and international environments.",
+    "Full-stack developer with experience since 2019 on national and international projects. I specialize in React and Java and build and maintain enterprise systems with RESTful APIs, automated testing and CI/CD pipelines. I'm used to agile (Scrum) teams, and I care about clean code, responsive design and working well with distributed teams.\n\nI'm fluent in Portuguese and English and comfortable working in multicultural, international environments.",
   contactMessage:
     "I'm open to new opportunities, freelance work and collaborations. Whether you have a question or just want to say hi, my inbox is always open.",
   skills: ["React", "Angular", "ExtJS", "JavaScript", "HTML5", "CSS3", "SCSS", "Bootstrap", "Java", "Node.js", "Flutter", "Ionic", "Git", "CI/CD", "Figma"],
