@@ -1,7 +1,15 @@
-export const siteConfig = {
+// Site content. Shared data lives in `shared`; anything with words in it has
+// an English (`en`) and Portuguese (`pt`) version. Components call
+// getConfig(Astro.currentLocale) to get the right one.
+
+export const languages = {
+  en: { label: "EN", name: "English", htmlLang: "en", path: "/" },
+  pt: { label: "PT", name: "Português", htmlLang: "pt-BR", path: "/pt/" },
+} as const;
+export type Lang = keyof typeof languages;
+
+const shared = {
   name: "Luiz Gustavo",
-  title: "Mid-level Software Developer",
-  description: "Portfolio website of Luiz Gustavo",
   accentColor: "#1d4ed8",
   // Leave any of these out to hide its icon.
   social: {
@@ -10,60 +18,173 @@ export const siteConfig = {
     linkedin: "https://www.linkedin.com/in/luizgx/",
     // twitter: "https://x.com/yourhandle",
   } as { github?: string; email?: string; linkedin?: string; twitter?: string },
-  aboutMe:
-    "Full-stack developer with experience since 2019 on national and international projects. I specialize in React and Java and build and maintain enterprise systems with RESTful APIs, automated testing and CI/CD pipelines. I'm used to agile (Scrum) teams, and I care about clean code, responsive design and working well with distributed teams.\n\nI'm fluent in Portuguese and English and comfortable working in multicultural, international environments.",
-  contactMessage:
-    "I'm open to new full-time opportunities and collaborations. If you have a question or just want to say hi, feel free to reach out. My inbox is always open.",
   skills: ["React", "Java", "Figma", "JavaScript", "Node.js", "Flutter"],
-  projects: [
-    {
-      name: "Portfolio",
-      description:
-        "This site: a personal portfolio built with Astro and Tailwind CSS, deployed to GitHub Pages with GitHub Actions.",
-      link: "https://github.com/LuizGX/LuizGX.github.io",
-      skills: ["Astro", "Tailwind CSS", "TypeScript"],
-    },
-  ],
-  experience: [
-    {
-      company: "QAT Global",
-      title: "Programmer Analyst",
-      dateRange: "2021 - 2025",
-      bullets: [
-        "Maintained and evolved a multinational requirements management system (Jama Software).",
-        "Migrated legacy ExtJS code to ReactJS with a focus on responsive design.",
-        "Built reusable components for an internal framework using ReactJS and Storybook.",
-        "Created and maintained RESTful APIs in Java.",
-        "Wrote unit and integration tests with Jasmine and Karma on the front end and JUnit on the back end.",
-        "Automated CI/CD pipelines for builds, tests and deployments.",
-        "Applied front-end best practices (CSS BEM, pull requests, code reviews) and gave technical presentations (desk reviews) in English to the U.S. team.",
-      ],
-    },
-    {
-      company: "Oficina5",
-      title: "Trainee",
-      dateRange: "2019",
-      bullets: [
-        "Developed an Ionic app for registering underprivileged children, used by volunteers across Brazil.",
-        "Developed a Flutter IoT app for real-time monitoring of industrial machines, with Firebase notifications and support for both internet and intranet environments.",
-      ],
-    },
-  ],
-  education: [
-    {
-      school: "Federal Institute of Triângulo Mineiro (IFTM)",
-      degree: "Associate Degree in Systems Analysis and Development",
-      dateRange: "2018 - 2021",
-      achievements: [] as string[],
-    },
-    {
-      school: "Federal Institute of Triângulo Mineiro (IFTM)",
-      degree: "Bachelor's in Computer Engineering",
-      dateRange: "2015 - 2018 (not completed)",
-      achievements: [] as string[],
-    },
-  ],
 };
+
+type Project = { name: string; description: string; link?: string; skills: string[] };
+type Job = { company: string; title: string; dateRange: string; bullets: string[] };
+type School = { school: string; degree: string; dateRange: string; achievements: string[] };
+
+const content = {
+  en: {
+    title: "Mid-level Software Developer",
+    description: "Portfolio website of Luiz Gustavo",
+    aboutMe:
+      "Full-stack developer with experience since 2019 on national and international projects. I specialize in React and Java and build and maintain enterprise systems with RESTful APIs, automated testing and CI/CD pipelines. I'm used to agile (Scrum) teams, and I care about clean code, responsive design and working well with distributed teams.\n\nI'm fluent in Portuguese and English and comfortable working in multicultural, international environments.",
+    contactMessage:
+      "I'm open to new full-time opportunities and collaborations. If you have a question or just want to say hi, feel free to reach out. My inbox is always open.",
+    projects: [
+      {
+        name: "Portfolio",
+        description:
+          "This site: a personal portfolio built with Astro and Tailwind CSS, deployed to GitHub Pages with GitHub Actions.",
+        link: "https://github.com/LuizGX/LuizGX.github.io",
+        skills: ["Astro", "Tailwind CSS", "TypeScript"],
+      },
+    ] as Project[],
+    experience: [
+      {
+        company: "QAT Global",
+        title: "Programmer Analyst",
+        dateRange: "2021 - 2025",
+        bullets: [
+          "Maintained and evolved a multinational requirements management system (Jama Software).",
+          "Migrated legacy ExtJS code to ReactJS with a focus on responsive design.",
+          "Built reusable components for an internal framework using ReactJS and Storybook.",
+          "Created and maintained RESTful APIs in Java.",
+          "Wrote unit and integration tests with Jasmine and Karma on the front end and JUnit on the back end.",
+          "Automated CI/CD pipelines for builds, tests and deployments.",
+          "Applied front-end best practices (CSS BEM, pull requests, code reviews) and gave technical presentations (desk reviews) in English to the U.S. team.",
+        ],
+      },
+      {
+        company: "Oficina5",
+        title: "Trainee",
+        dateRange: "2019",
+        bullets: [
+          "Developed an Ionic app for registering underprivileged children, used by volunteers across Brazil.",
+          "Developed a Flutter IoT app for real-time monitoring of industrial machines, with Firebase notifications and support for both internet and intranet environments.",
+        ],
+      },
+    ] as Job[],
+    education: [
+      {
+        school: "Federal Institute of Triângulo Mineiro (IFTM)",
+        degree: "Associate Degree in Systems Analysis and Development",
+        dateRange: "2018 - 2021",
+        achievements: [],
+      },
+      {
+        school: "Federal Institute of Triângulo Mineiro (IFTM)",
+        degree: "Bachelor's in Computer Engineering",
+        dateRange: "2015 - 2018 (not completed)",
+        achievements: [],
+      },
+    ] as School[],
+    ui: {
+      hello: "Hello! 👋",
+      iAm: "I'm",
+      home: "Home",
+      about: "About",
+      aboutHeading: "About Me",
+      projects: "Projects",
+      experience: "Experience",
+      education: "Education",
+      contact: "Contact",
+      sayHello: "Say hello",
+      email: "Email",
+      rights: "All rights reserved.",
+      mainNav: "Main",
+      openMenu: "Open menu",
+      closeMenu: "Close menu",
+      toNight: "Switch to night mode",
+      toDay: "Switch to day mode",
+      language: "Language",
+    },
+  },
+
+  pt: {
+    title: "Desenvolvedor de Software Pleno",
+    description: "Portfólio de Luiz Gustavo",
+    aboutMe:
+      "Desenvolvedor full-stack com experiência desde 2019 em projetos nacionais e internacionais. Sou especializado em React e Java e desenvolvo e mantenho sistemas corporativos com APIs RESTful, testes automatizados e pipelines de CI/CD. Estou acostumado a trabalhar em times ágeis (Scrum) e me importo com código limpo, design responsivo e uma boa colaboração com times distribuídos.\n\nSou fluente em português e inglês e me sinto à vontade trabalhando em ambientes multiculturais e internacionais.",
+    contactMessage:
+      "Estou aberto a novas oportunidades em tempo integral e a colaborações. Se você tiver alguma dúvida ou só quiser dar um oi, fique à vontade para entrar em contato. Minha caixa de entrada está sempre aberta.",
+    projects: [
+      {
+        name: "Portfólio",
+        description:
+          "Este site: um portfólio pessoal feito com Astro e Tailwind CSS, publicado no GitHub Pages com GitHub Actions.",
+        link: "https://github.com/LuizGX/LuizGX.github.io",
+        skills: ["Astro", "Tailwind CSS", "TypeScript"],
+      },
+    ] as Project[],
+    experience: [
+      {
+        company: "QAT Global",
+        title: "Analista Programador",
+        dateRange: "2021 - 2025",
+        bullets: [
+          "Manutenção e evolução de um sistema multinacional de gestão de requisitos (Jama Software).",
+          "Migração de código legado em ExtJS para ReactJS, com foco em design responsivo.",
+          "Desenvolvimento de componentes reutilizáveis para um framework interno com ReactJS e Storybook.",
+          "Criação e manutenção de APIs RESTful em Java.",
+          "Testes unitários e de integração com Jasmine e Karma no front-end e JUnit no back-end.",
+          "Automação de pipelines de CI/CD para builds, testes e deploys.",
+          "Aplicação de boas práticas de front-end (CSS BEM, pull requests, code reviews) e apresentações técnicas (desk reviews) em inglês para o time dos EUA.",
+        ],
+      },
+      {
+        company: "Oficina5",
+        title: "Trainee",
+        dateRange: "2019",
+        bullets: [
+          "Desenvolvimento de um app em Ionic para cadastro de crianças em situação de vulnerabilidade, usado por voluntários em todo o Brasil.",
+          "Desenvolvimento de um app IoT em Flutter para monitoramento em tempo real de máquinas industriais, com notificações via Firebase e suporte a ambientes de internet e intranet.",
+        ],
+      },
+    ] as Job[],
+    education: [
+      {
+        school: "Instituto Federal do Triângulo Mineiro (IFTM)",
+        degree: "Tecnólogo em Análise e Desenvolvimento de Sistemas",
+        dateRange: "2018 - 2021",
+        achievements: [],
+      },
+      {
+        school: "Instituto Federal do Triângulo Mineiro (IFTM)",
+        degree: "Bacharelado em Engenharia de Computação",
+        dateRange: "2015 - 2018 (incompleto)",
+        achievements: [],
+      },
+    ] as School[],
+    ui: {
+      hello: "Olá! 👋",
+      iAm: "Eu sou",
+      home: "Início",
+      about: "Sobre",
+      aboutHeading: "Sobre Mim",
+      projects: "Projetos",
+      experience: "Experiência",
+      education: "Formação",
+      contact: "Contato",
+      sayHello: "Diga olá",
+      email: "E-mail",
+      rights: "Todos os direitos reservados.",
+      mainNav: "Principal",
+      openMenu: "Abrir menu",
+      closeMenu: "Fechar menu",
+      toNight: "Mudar para o modo noturno",
+      toDay: "Mudar para o modo diurno",
+      language: "Idioma",
+    },
+  },
+};
+
+export function getConfig(locale: string | undefined) {
+  const lang: Lang = locale === "pt" ? "pt" : "en";
+  return { ...shared, ...content[lang], lang };
+}
 
 // Brand colours for the social icons (hero, contact cards, footer).
 export const socialColors = {

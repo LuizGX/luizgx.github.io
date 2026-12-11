@@ -1,5 +1,7 @@
 ---
-import { siteConfig } from "../config";
+import { getConfig } from "../config";
+const siteConfig = getConfig(Astro.currentLocale);
+const t = siteConfig.ui;
 
 // Logos from Devicon (MIT): src/icons/<key>.svg
 const svgs = import.meta.glob<string>("../icons/*.svg", {
@@ -19,7 +21,7 @@ const iconFor = (skill: string) => svgs[`../icons/${iconKey(skill)}.svg`];
         <h2
           class="text-3xl sm:text-4xl md:text-5xl xl:text-7xl font-bold text-gray-900"
         >
-          About Me
+          {t.aboutHeading}
         </h2>
         <div
           class="w-[75px] h-[5px] mt-2 rounded-full"

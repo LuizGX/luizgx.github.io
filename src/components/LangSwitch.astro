@@ -1,0 +1,50 @@
+---
+import { getConfig, languages, type Lang } from "../config";
+const siteConfig = getConfig(Astro.currentLocale);
+const current = siteConfig.lang;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+---
+
+<div
+  role="group"
+  aria-label={siteConfig.ui.language}
+  class={`inline-flex items-center rounded-full border border-gray-200 p-0.5 text-sm font-semibold ${className}`}
+>
+  {
+    (Object.keys(languages) as Lang[]).map((code) => {
+      const l = languages[code];
+      const active = code === current;
+      return (
+        <a
+          href={`${base}${l.path}`}
+          hreflang={l.htmlLang}
+          lang={l.htmlLang}
+          title={l.name}
+          data-lang-link
+          aria-current={active ? "true" : undefined}
+          class={`px-2.5 py-1 rounded-full transition-colors duration-200 ${
+            active
+              ? "bg-gray-900 text-white"
+              : "text-gray-600 hover:text-black hover:bg-gray-100"
+          }`}
+        >
+          {l.label}
+        </a>
+      );
+    })
+  }
+</div>
+
+<script>
+  // Keep the visitor on the same section when switching language.
+  document.querySelectorAll<HTMLAnchorElement>("[data-lang-link]").forEach((a) =>
+    a.addEventListener("click", () => {
+      if (location.hash) a.hash = location.hash;
+    }),
+  );
+</script>

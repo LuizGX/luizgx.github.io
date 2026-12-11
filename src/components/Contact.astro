@@ -1,5 +1,7 @@
 ---
-import { siteConfig, socialColors } from "../config";
+import { getConfig, socialColors } from "../config";
+const siteConfig = getConfig(Astro.currentLocale);
+const t = siteConfig.ui;
 
 const { email, linkedin, github } = siteConfig.social;
 const hasContact = Boolean(email || linkedin || github);
@@ -9,7 +11,7 @@ const handle = (url: string) =>
 
 const channels = [
   email && {
-    label: "Email",
+    label: t.email,
     value: email,
     color: socialColors.email,
     href: `mailto:${email}`,
@@ -59,7 +61,7 @@ const channels = [
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
         <div class="lg:col-span-4">
           <h2 class="text-3xl sm:text-4xl md:text-5xl xl:text-7xl font-bold text-gray-900">
-            Contact
+            {t.contact}
           </h2>
           <div
             class="w-[75px] h-[5px] mt-2 rounded-full"
@@ -78,7 +80,7 @@ const channels = [
               class="inline-flex items-center gap-3 px-6 py-3 sm:px-8 sm:py-4 rounded-full text-[#fff] text-base sm:text-lg font-semibold transition-all duration-300 hover:opacity-90 hover:-translate-y-0.5 hover:shadow-lg"
               style={`background-color: ${siteConfig.accentColor}`}
             >
-              Say hello
+              {t.sayHello}
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M13 6l6 6-6 6" />
               </svg>

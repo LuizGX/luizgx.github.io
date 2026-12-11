@@ -1,6 +1,9 @@
 ---
-import { siteConfig } from "../config";
+import { getConfig } from "../config";
+const siteConfig = getConfig(Astro.currentLocale);
+const t = siteConfig.ui;
 import ThemeToggle from "./ThemeToggle.astro";
+import LangSwitch from "./LangSwitch.astro";
 
 const hasProjects = siteConfig.projects && siteConfig.projects.length > 0;
 const hasExperience = siteConfig.experience && siteConfig.experience.length > 0;
@@ -9,21 +12,23 @@ const { email, linkedin, github } = siteConfig.social;
 const hasContact = Boolean(email || linkedin || github);
 
 const links = [
-  { href: "#hero", label: "Home", show: true },
-  { href: "#about", label: "About", show: true },
-  { href: "#projects", label: "Projects", show: hasProjects },
-  { href: "#experience", label: "Experience", show: hasExperience },
-  { href: "#education", label: "Education", show: hasEducation },
-  { href: "#contact", label: "Contact", show: hasContact },
+  { href: "#hero", label: t.home, show: true },
+  { href: "#about", label: t.about, show: true },
+  { href: "#projects", label: t.projects, show: hasProjects },
+  { href: "#experience", label: t.experience, show: hasExperience },
+  { href: "#education", label: t.education, show: hasEducation },
+  { href: "#contact", label: t.contact, show: hasContact },
 ].filter((l) => l.show);
 ---
 
 <header
   id="header"
+  data-open-label={t.openMenu}
+  data-close-label={t.closeMenu}
   class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
 >
   <!-- Desktop -->
-  <nav class="hidden md:block max-w-7xl mx-auto px-8 py-4" aria-label="Main">
+  <nav class="hidden md:block max-w-7xl mx-auto px-8 py-4" aria-label={t.mainNav}>
     <ul class="flex items-center gap-8 justify-center">
       {
         links.map((l) => (
@@ -37,19 +42,21 @@ const links = [
           </li>
         ))
       }
-      <li>
+      <li class="flex items-center gap-3">
         <ThemeToggle class="text-gray-700 hover:text-black hover:bg-gray-100" />
+        <LangSwitch />
       </li>
     </ul>
   </nav>
 
   <!-- Mobile -->
   <div class="md:hidden flex justify-end items-center gap-3 px-4 py-3">
+    <LangSwitch class="bg-white shadow-lg" />
     <ThemeToggle class="w-11 h-11 bg-white text-gray-900 border border-gray-200 shadow-lg hover:bg-gray-100" />
     <button
       id="menu-toggle"
       type="button"
-      aria-label="Open menu"
+      aria-label={t.openMenu}
       aria-expanded="false"
       aria-controls="mobile-menu"
       class="cursor-pointer w-11 h-11 flex items-center justify-center rounded-full bg-gray-900 text-white shadow-lg transition-colors hover:bg-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-900"
@@ -81,7 +88,7 @@ const links = [
 
   <nav
     id="mobile-menu"
-    aria-label="Main"
+    aria-label={t.mainNav}
     class="md:hidden hidden absolute top-full left-4 right-4 rounded-2xl bg-white border border-gray-200 shadow-xl overflow-hidden"
   >
     <ul class="divide-y divide-gray-100">
@@ -121,7 +128,10 @@ const links = [
     iconOpen?.classList.toggle("hidden", open);
     iconClose?.classList.toggle("hidden", !open);
     toggle?.setAttribute("aria-expanded", String(open));
-    toggle?.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    toggle?.setAttribute(
+      "aria-label",
+      (open ? header?.dataset.closeLabel : header?.dataset.openLabel) ?? "",
+    );
   };
 
   toggle?.addEventListener("click", () =>
@@ -135,7 +145,8 @@ const links = [
     const dark = document.documentElement.classList.contains("dark");
     document.querySelectorAll("[data-theme-toggle]").forEach((b) => {
       b.setAttribute("aria-pressed", String(dark));
-      b.setAttribute("aria-label", dark ? "Switch to day mode" : "Switch to night mode");
+      const el = b as HTMLElement;
+      b.setAttribute("aria-label", (dark ? el.dataset.labelDay : el.dataset.labelNight) ?? "");
     });
   };
   document.querySelectorAll("[data-theme-toggle]").forEach((b) =>
