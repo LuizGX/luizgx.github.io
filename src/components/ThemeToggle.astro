@@ -6,6 +6,12 @@ interface Props {
   class?: string;
 }
 const { class: className = "" } = Astro.props;
+
+// Slot-machine reel, top to bottom: sun, moon, sun. Day mode rests on the
+// moon (cell 1), night mode on the bottom sun (cell 2). Each switch moves the
+// reel DOWN one cell so the new icon drops in from above (see Header.astro).
+const cells = ["sun", "moon", "sun"] as const;
+const REEL_CELLS = cells.length;
 ---
 
 <button
@@ -15,45 +21,84 @@ const { class: className = "" } = Astro.props;
   data-label-night={t.toNight}
   data-label-day={t.toDay}
   aria-pressed="false"
-  class={`theme-toggle cursor-pointer w-10 h-10 flex items-center justify-center rounded-full transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 ${className}`}
+  class={`theme-toggle relative cursor-pointer overflow-hidden w-10 h-10 rounded-full transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 ${className}`}
 >
-  <!-- Moon: shown in day mode -->
-  <svg
-    class="icon-moon w-5 h-5"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
-  </svg>
-  <!-- Sun: shown in night mode -->
-  <svg
-    class="icon-sun w-5 h-5"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
-    <path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" />
-  </svg>
+  <span class="reel" data-reel style={`--cells: ${REEL_CELLS}`} aria-hidden="true">
+    {
+      cells.map((kind) => (
+        <span class={`reel-cell reel-${kind}`}>
+          {kind === "moon" ? (
+            <svg
+              class="w-5 h-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+            </svg>
+          ) : (
+            <svg
+              class="w-5 h-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+              <path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" />
+            </svg>
+          )}
+        </span>
+      ))
+    }
+  </span>
 </button>
 
 <style>
-  .icon-sun {
-    display: none;
+  /* The reel is a tall strip of cells, each exactly the button's size;
+     translateY picks which cell shows through the round "window". */
+  .reel {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: calc(100% * var(--cells));
+    display: flex;
+    flex-direction: column;
+    transform: translateY(calc(-100% / var(--cells)));
+    will-change: transform;
   }
-  :global(.dark) .icon-sun {
-    display: block;
+  :global(.dark) .reel {
+    transform: translateY(calc(-200% / var(--cells)));
   }
-  :global(.dark) .icon-moon {
-    display: none;
+  .reel-cell {
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .reel-cell svg {
+    transition: transform 0.3s ease;
+  }
+
+  /* Hover: the moon rocks, the sun's rays turn. */
+  .theme-toggle:hover .reel-moon svg {
+    transform: rotate(-20deg);
+  }
+  .theme-toggle:hover .reel-sun svg {
+    transform: rotate(45deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reel-cell svg {
+      transition: none;
+    }
+    .theme-toggle:hover .reel-moon svg,
+    .theme-toggle:hover .reel-sun svg {
+      transform: none;
+    }
   }
 </style>

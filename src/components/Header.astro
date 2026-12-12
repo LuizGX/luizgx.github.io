@@ -143,24 +143,59 @@ const links = getNavLinks(siteConfig);
   // Track the theme here so quick repeated clicks always alternate, even
   // while a fade from the previous click is still running.
   let isDark = document.documentElement.classList.contains("dark");
-  document.querySelectorAll("[data-theme-toggle]").forEach((b) =>
+  let spinning = false; // true while the slot-machine reel spins
+  const REEL_CELLS = 3; // sun, moon, sun — keep in sync with ThemeToggle.astro
+  const cellY = (i: number) => `translateY(${(-100 * i) / REEL_CELLS}%)`;
+  const themeButtons = document.querySelectorAll<HTMLElement>("[data-theme-toggle]");
+  themeButtons.forEach((b) =>
     b.addEventListener("click", () => {
+      if (spinning) return;
+      const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
       isDark = !isDark;
       const dark = isDark;
+      const spins: Animation[] = [];
       const apply = () => {
         document.documentElement.classList.toggle("dark", dark);
+        // The reel now rests on the matching cell via CSS (1 = moon, 2 = sun).
+        spins.forEach((a) => a.cancel());
         syncThemeButtons();
       };
       // Cross-fade the whole page where supported; instant otherwise.
-      const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if ("startViewTransition" in document && !reduceMotion) {
-        document.startViewTransition(apply);
-      } else {
-        apply();
-      }
+      const switchTheme = () => {
+        if ("startViewTransition" in document && !reduceMotion) {
+          document.startViewTransition(apply);
+        } else {
+          apply();
+        }
+      };
       try {
         localStorage.setItem("theme", dark ? "dark" : "light");
       } catch {}
+
+      const reels = document.querySelectorAll<HTMLElement>("[data-reel]");
+      if (reduceMotion || !reels.length || !("animate" in reels[0])) {
+        switchTheme();
+        return;
+      }
+      // Slot machine: the reel drops one cell, so the new icon falls in from
+      // above (day: moon 1 -> sun 0; night: sun 2 -> moon 1) with a bounce.
+      spinning = true;
+      const from = dark ? 1 : 2;
+      const to = from - 1;
+      reels.forEach((reel) =>
+        spins.push(
+          reel.animate(
+            [{ transform: cellY(from) }, { transform: cellY(to) }],
+            { duration: 550, easing: "cubic-bezier(0.3, 0.9, 0.4, 1.35)", fill: "forwards" },
+          ),
+        ),
+      );
+      spins[0].finished
+        .catch(() => {})
+        .then(() => {
+          spinning = false;
+          switchTheme();
+        });
     }),
   );
   syncThemeButtons();
