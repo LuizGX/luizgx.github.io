@@ -58,7 +58,7 @@ const content = {
         date: "2026",
         comingSoon: true,
         description:
-          "Arcade-style game where stripes slide across the board. Press a row's key at the right moment to smash the viruses with your petri dishes, but be careful not to smash the lab-grown red cells. It has four difficulty levels, high scores, stats, keyboard and controller support. P2P online mode, Computer versus and local versus mode. Don't forget to browse the themes!",
+          "Arcade-style game where stripes slide across the board. Press a row's key at the right moment to smash the viruses with your petri dishes, but be careful not to hit the chasing lab-grown red cells. It features four difficulty levels, high scores, stats, keyboard and controller support. P2P online mode, Computer versus and local versus mode. Don't forget to browse the themes!",
         skills: ["JavaScript", "Canvas", "Web Audio", "PeerJS"],
         image: "strain-contain.png",
         hoverImage: "strain-contain-hover.webp",
@@ -167,7 +167,7 @@ const content = {
         date: "2026",
         comingSoon: true,
         description:
-          "Jogo estilo arcade em que faixas deslizam pelo tabuleiro. Aperte a tecla da fileira no momento certo para esmagar os vírus com suas placas de Petri, mas cuidado para não esmagar as células vermelhas cultivadas em laboratório. Tem quatro níveis de dificuldade, recordes, estatísticas e suporte a teclado e controle. Modo online P2P, versus contra o computador e versus local. Não deixe de explorar os temas!",
+          "Jogo estilo arcade em que faixas deslizam pelo tabuleiro. Aperte a tecla da fileira no momento certo para esmagar os vírus com suas placas de Petri, mas cuidado para não acertar as células vermelhas cultivadas em laboratório que vêm logo atrás. Tem quatro níveis de dificuldade, recordes, estatísticas e suporte a teclado e controle. Modo online P2P, versus contra o computador e versus local. Não deixe de explorar os temas!",
         skills: ["JavaScript", "Canvas", "Web Audio", "PeerJS"],
         image: "strain-contain.png",
         hoverImage: "strain-contain-hover.webp",
