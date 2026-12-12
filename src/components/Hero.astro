@@ -131,22 +131,32 @@ const t = siteConfig.ui;
       height="100%"
       stroke-width={0}></rect>
   </svg>
+  <!-- Hide the lines to be typed before first paint (only when the typing
+       script will run), so the full text never flashes. -->
+  <script is:inline>
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("hero-typing");
+    }
+  </script>
   <div class="h-full mx-auto p-8 sm:p-12 md:p-24 flex items-center">
     <div>
       <h2
-        class="text-pretty text-xl sm:text-2xl md:text-5xl font-bold tracking-tight text-gray-700 animate-fade-in"
+        class="text-pretty text-xl sm:text-2xl md:text-5xl font-bold tracking-tight text-gray-700"
+        data-type
       >
         {t.hello}
       </h2>
       <h1
-        class="mt-6 sm:mt-8 md:mt-10 text-pretty text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-bold tracking-tight text-gray-800 animate-fade-in animation-delay-200"
+        class="mt-6 sm:mt-8 md:mt-10 text-pretty text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-bold tracking-tight text-gray-800"
+        data-type
       >
         {t.iAm} <span style={`color: var(--accent-text, ${siteConfig.accentColor})`}
           >{siteConfig.name}</span
         >
       </h1>
       <p
-        class="mt-4 sm:mt-6 md:mt-8 text-pretty text-base sm:text-lg md:text-xl/8 font-medium text-gray-600 animate-fade-in animation-delay-400"
+        class="mt-4 sm:mt-6 md:mt-8 text-pretty text-base sm:text-lg md:text-xl/8 font-medium text-gray-600"
+        data-type
       >
         {siteConfig.title}
       </p>
@@ -280,7 +290,122 @@ const t = siteConfig.ui;
   </div>
 </div>
 
+<script>
+  // Types the hero lines out one character at a time, like code in an
+  // editor, with a blinking caret. Each character already sits in the layout
+  // (just hidden), so nothing reflows while typing. Screen readers get the
+  // plain text from a visually hidden copy.
+  const lines = [...document.querySelectorAll<HTMLElement>("#hero [data-type]")];
+
+  if (document.documentElement.classList.contains("hero-typing") && lines.length) {
+    const segmenter =
+      "Segmenter" in Intl ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : null;
+    const split = (text: string) =>
+      segmenter ? [...segmenter.segment(text)].map((s) => s.segment) : Array.from(text);
+
+    const caret = document.createElement("span");
+    caret.className = "hero-caret";
+    caret.setAttribute("aria-hidden", "true");
+
+    // Wrap every character of every text node in a hidden span.
+    const chars: HTMLElement[][] = lines.map((line) => {
+      const spoken = document.createElement("span");
+      spoken.className = "sr-only";
+      spoken.textContent = line.textContent?.replace(/\s+/g, " ").trim() ?? "";
+
+      const visual = document.createElement("span");
+      visual.setAttribute("aria-hidden", "true");
+      visual.append(...line.childNodes);
+      line.append(spoken, visual);
+
+      const out: HTMLElement[] = [];
+      const walker = document.createTreeWalker(visual, NodeFilter.SHOW_TEXT);
+      const texts: Text[] = [];
+      while (walker.nextNode()) texts.push(walker.currentNode as Text);
+      for (const text of texts) {
+        const frag = document.createDocumentFragment();
+        for (const ch of split(text.data)) {
+          const span = document.createElement("span");
+          span.className = "hero-char";
+          span.textContent = ch;
+          frag.append(span);
+          out.push(span); // spaces too, so the caret moves over them
+        }
+        text.replaceWith(frag);
+      }
+      // Don't type the source's leading/trailing whitespace: it would leave
+      // the caret a space away from the text.
+      while (out.length && !out[0].textContent!.trim()) out.shift();
+      while (out.length && !out[out.length - 1].textContent!.trim()) out.pop();
+      return out;
+    });
+
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    document.documentElement.classList.remove("hero-typing");
+
+    (async () => {
+      await wait(350);
+      for (let l = 0; l < chars.length; l++) {
+        const line = chars[l];
+        if (!line.length) continue;
+        line[0].before(caret);
+        for (const span of line) {
+          span.classList.add("is-typed");
+          span.after(caret);
+          caret.classList.add("is-typing");
+          // A little irregular, like a person typing; slower after spaces.
+          await wait(span.textContent === " " ? 90 : 35 + Math.random() * 55);
+        }
+        caret.classList.remove("is-typing");
+        if (l < chars.length - 1) await wait(450);
+      }
+    })();
+  }
+</script>
+
 <style>
+  /* Before the script splits the text: keep the lines' space, hide the text. */
+  :global(.hero-typing) #hero [data-type] {
+    visibility: hidden;
+  }
+
+  #hero :global(.hero-char) {
+    visibility: hidden;
+  }
+  #hero :global(.hero-char.is-typed) {
+    visibility: visible;
+  }
+
+  /* Zero-width so it never pushes the text; the bar is drawn by ::after. */
+  #hero :global(.hero-caret) {
+    position: relative;
+    display: inline-block;
+    width: 0;
+    height: 1em;
+    vertical-align: -0.12em;
+  }
+  #hero :global(.hero-caret)::after {
+    content: "";
+    position: absolute;
+    left: 0.04em;
+    top: 0;
+    width: 0.08em;
+    min-width: 2px;
+    height: 100%;
+    background: var(--accent-text, var(--accent-color));
+    animation: caretBlink 1s steps(1) infinite;
+  }
+  /* Solid while typing, blinks when idle. */
+  #hero :global(.hero-caret.is-typing)::after {
+    animation: none;
+  }
+
+  @keyframes caretBlink {
+    50% {
+      opacity: 0;
+    }
+  }
+
   @keyframes fadeIn {
     from {
       opacity: 0;
