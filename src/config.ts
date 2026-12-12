@@ -57,7 +57,7 @@ const content = {
         skills: [],
         image: "strain-contain.png",
         hoverImage: "strain-contain-hover.webp",
-        imageAlt: "Strain Contain game board with a row of green pieces sliding across the bottom stripe, plus score, lives, speed and combo panels",
+        imageAlt: "Strain Contain game board with two rows of green and red pieces sliding in from the left across the middle stripes, plus score, lives, speed and combo panels",
       },
       {
         name: "Component Library",
@@ -162,7 +162,7 @@ const content = {
         skills: [],
         image: "strain-contain.png",
         hoverImage: "strain-contain-hover.webp",
-        imageAlt: "Tabuleiro do jogo Strain Contain com uma fileira de peças verdes deslizando pela faixa de baixo, além dos painéis de pontuação, vidas, velocidade e combo",
+        imageAlt: "Tabuleiro do jogo Strain Contain com duas fileiras de peças verdes e vermelhas entrando pela esquerda nas faixas do meio, além dos painéis de pontuação, vidas, velocidade e combo",
       },
       {
         name: "Biblioteca de Componentes",
