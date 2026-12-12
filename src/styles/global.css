@@ -43,3 +43,12 @@ body {
   animation-duration: 0.45s;
   animation-timing-function: ease-in-out;
 }
+
+/* The clicked day/night button keeps its own layer during the fade so its
+   reel animation stays fully visible. */
+::view-transition-old(theme-toggle) {
+  display: none;
+}
+::view-transition-new(theme-toggle) {
+  animation: none;
+}

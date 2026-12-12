@@ -156,14 +156,16 @@ const links = getNavLinks(siteConfig);
       const spins: Animation[] = [];
       const apply = () => {
         document.documentElement.classList.toggle("dark", dark);
-        // The reel now rests on the matching cell via CSS (1 = moon, 2 = sun).
-        spins.forEach((a) => a.cancel());
         syncThemeButtons();
       };
-      // Cross-fade the whole page where supported; instant otherwise.
+      // Cross-fade the whole page where supported; instant otherwise. The
+      // clicked button gets its own transition layer so it stays solid and
+      // its reel animation is visible instead of fading with the page.
       const switchTheme = () => {
         if ("startViewTransition" in document && !reduceMotion) {
-          document.startViewTransition(apply);
+          b.style.setProperty("view-transition-name", "theme-toggle");
+          const vt = document.startViewTransition(apply);
+          vt.finished.finally(() => b.style.removeProperty("view-transition-name"));
         } else {
           apply();
         }
@@ -179,7 +181,13 @@ const links = getNavLinks(siteConfig);
       }
       // Slot machine: the reel drops one cell, so the new icon falls in from
       // above (day: moon 1 -> sun 0; night: sun 2 -> moon 1) with a bounce.
+      // The page fade starts at the same time.
       spinning = true;
+      // Press feedback: squish (restart the CSS animation).
+      b.classList.remove("is-pressed");
+      void b.offsetWidth;
+      b.classList.add("is-pressed");
+      setTimeout(() => b.classList.remove("is-pressed"), 600);
       const from = dark ? 1 : 2;
       const to = from - 1;
       reels.forEach((reel) =>
@@ -190,11 +198,13 @@ const links = getNavLinks(siteConfig);
           ),
         ),
       );
+      switchTheme();
       spins[0].finished
         .catch(() => {})
         .then(() => {
+          // Hand over to the CSS resting cell (1 = moon, 2 = sun) — same icon.
+          spins.forEach((a) => a.cancel());
           spinning = false;
-          switchTheme();
         });
     }),
   );

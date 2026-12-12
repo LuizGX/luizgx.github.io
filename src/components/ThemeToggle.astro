@@ -84,6 +84,17 @@ const REEL_CELLS = cells.length;
     transition: transform 0.3s ease;
   }
 
+  /* Click: the button squishes and springs back. */
+  .theme-toggle.is-pressed {
+    animation: toggle-press 0.35s ease;
+  }
+  @keyframes toggle-press {
+    0% { transform: scale(1); }
+    35% { transform: scale(0.86); }
+    70% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
+
   /* Hover: the moon rocks, the sun's rays turn. */
   .theme-toggle:hover .reel-moon svg {
     transform: rotate(-20deg);
