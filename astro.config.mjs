@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://luizgx.github.io",
+  site: "https://luizgx.dev",
   i18n: {
     locales: ["en", "pt"],
     defaultLocale: "en",

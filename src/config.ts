@@ -54,7 +54,7 @@ const content = {
         description:
           "Reusable React component library documented in Storybook: buttons, checkboxes, inputs, selects, a dropdown menu and a search input, each with variants and live, editable props. Built to speed up new applications and to practise front-end best practices.",
         link: "https://github.com/LuizGX/component-library",
-        demo: "https://luizgx.github.io/component-library/",
+        demo: "https://luizgx.dev/component-library/",
         demoKind: "demo",
         skills: ["React", "Storybook", "Sass"],
         image: "component-library.png",
@@ -66,7 +66,7 @@ const content = {
         description:
           "Two-player checkers game for mobile, built with Ionic and Angular. Tapping a piece highlights its possible moves, players take turns, and pieces capture by jumping over the opponent's.",
         link: "https://github.com/LuizGX/damas_Ionic",
-        demo: "https://luizgx.github.io/damas_Ionic/",
+        demo: "https://luizgx.dev/damas_Ionic/",
         skills: ["Ionic", "Angular", "TypeScript"],
         image: "damas-ionic.png",
         imageAlt: "Checkers board with blue pieces at the top and red pieces at the bottom",
@@ -151,7 +151,7 @@ const content = {
         description:
           "Biblioteca de componentes React reutilizáveis documentada no Storybook: botões, checkboxes, inputs, selects, menu suspenso e campo de busca, cada um com variações e propriedades editáveis ao vivo. Criada para agilizar novas aplicações e praticar boas práticas de front-end.",
         link: "https://github.com/LuizGX/component-library",
-        demo: "https://luizgx.github.io/component-library/",
+        demo: "https://luizgx.dev/component-library/",
         demoKind: "demo",
         skills: ["React", "Storybook", "Sass"],
         image: "component-library.png",
@@ -163,7 +163,7 @@ const content = {
         description:
           "Jogo de damas para dois jogadores em dispositivos móveis, feito com Ionic e Angular. Ao tocar em uma peça, os movimentos possíveis são destacados; os jogadores alternam as jogadas e capturam peças adversárias pulando sobre elas.",
         link: "https://github.com/LuizGX/damas_Ionic",
-        demo: "https://luizgx.github.io/damas_Ionic/",
+        demo: "https://luizgx.dev/damas_Ionic/",
         skills: ["Ionic", "Angular", "TypeScript"],
         image: "damas-ionic.png",
         imageAlt: "Tabuleiro de damas com peças azuis em cima e vermelhas embaixo",
