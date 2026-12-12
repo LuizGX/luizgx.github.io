@@ -108,14 +108,20 @@ const hasProjects = siteConfig.projects && siteConfig.projects.length > 0;
                               href={project.demo}
                               target="_blank"
                               rel="noopener noreferrer"
-                              aria-label={`${t.play}: ${project.name} (${t.newTab})`}
+                              aria-label={`${project.demoKind === "demo" ? t.demo : t.play}: ${project.name} (${t.newTab})`}
                               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full whitespace-nowrap text-[#fff] text-sm font-semibold transition-all duration-300 hover:opacity-90 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2"
                               style={`background-color: ${siteConfig.accentColor}; outline-color: ${siteConfig.accentColor}`}
                             >
-                              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M7 4v16l13 -8z" />
-                              </svg>
-                              {t.play}
+                              {project.demoKind === "demo" ? (
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                  <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+                                </svg>
+                              ) : (
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                  <path d="M7 4v16l13 -8z" />
+                                </svg>
+                              )}
+                              {project.demoKind === "demo" ? t.demo : t.play}
                             </a>
                             {project.link && (
                               <a

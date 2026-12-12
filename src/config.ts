@@ -27,6 +27,8 @@ type Project = {
   link?: string;
   /** Playable/live version, opened in a new tab from a "Play" button. */
   demo?: string;
+  /** "play" (default) for games; "demo" shows "Live demo" instead. */
+  demoKind?: "play" | "demo";
   skills: string[];
   /** Year it was made, as shown on the card, e.g. "2019". */
   date?: string;
@@ -46,6 +48,18 @@ const content = {
     contactMessage:
       "I'm open to new full-time opportunities and collaborations. If you have a question or just want to say hi, feel free to reach out. My inbox is always open.",
     projects: [
+      {
+        name: "Component Library",
+        date: "2025",
+        description:
+          "Reusable React component library documented in Storybook: buttons, checkboxes, inputs, selects, a dropdown menu and a search input, each with variants and live, editable props. Built to speed up new applications and to practise front-end best practices.",
+        link: "https://github.com/LuizGX/component-library",
+        demo: "https://luizgx.github.io/component-library/",
+        demoKind: "demo",
+        skills: ["React", "Storybook", "Sass"],
+        image: "component-library.png",
+        imageAlt: "Storybook page for the DefaultButton component with its variants and props table",
+      },
       {
         name: "Checkers Game",
         date: "2019",
@@ -117,6 +131,7 @@ const content = {
       toDay: "Switch to day mode",
       language: "Language",
       play: "Play",
+      demo: "Live demo",
       code: "Code",
       newTab: "opens in a new tab",
     },
@@ -130,6 +145,18 @@ const content = {
     contactMessage:
       "Estou aberto a novas oportunidades em tempo integral e a colaborações. Se você tiver alguma dúvida ou só quiser dar um oi, fique à vontade para entrar em contato. Minha caixa de entrada está sempre aberta.",
     projects: [
+      {
+        name: "Biblioteca de Componentes",
+        date: "2025",
+        description:
+          "Biblioteca de componentes React reutilizáveis documentada no Storybook: botões, checkboxes, inputs, selects, menu suspenso e campo de busca, cada um com variações e propriedades editáveis ao vivo. Criada para agilizar novas aplicações e praticar boas práticas de front-end.",
+        link: "https://github.com/LuizGX/component-library",
+        demo: "https://luizgx.github.io/component-library/",
+        demoKind: "demo",
+        skills: ["React", "Storybook", "Sass"],
+        image: "component-library.png",
+        imageAlt: "Página do Storybook do componente DefaultButton com suas variações e tabela de propriedades",
+      },
       {
         name: "Jogo de Damas",
         date: "2019",
@@ -201,6 +228,7 @@ const content = {
       toDay: "Mudar para o modo diurno",
       language: "Idioma",
       play: "Jogar",
+      demo: "Ver demo",
       code: "Código",
       newTab: "abre em uma nova aba",
     },
