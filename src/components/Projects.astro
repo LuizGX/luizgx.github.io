@@ -147,8 +147,9 @@ const animationLength = (file?: string) => {
                             {project.name}
                           </h3>
                         </div>
-                        {project.demo && (
+                        {(project.demo || project.comingSoon) && (
                           <div class="flex gap-2 flex-none">
+                            {project.demo ? (
                             <a
                               href={project.demo}
                               target="_blank"
@@ -168,6 +169,21 @@ const animationLength = (file?: string) => {
                               )}
                               {project.demoKind === "demo" ? t.demo : t.play}
                             </a>
+                            ) : (
+                              <button
+                                type="button"
+                                disabled
+                                title={t.comingSoon}
+                                aria-label={`${t.play}: ${project.name} (${t.comingSoon})`}
+                                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full whitespace-nowrap text-[#fff] text-sm font-semibold opacity-50 cursor-not-allowed"
+                                style={`background-color: ${siteConfig.accentColor}`}
+                              >
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                  <path d="M7 4v16l13 -8z" />
+                                </svg>
+                                {t.play}
+                              </button>
+                            )}
                             {project.link && (
                               <a
                                 href={project.link}

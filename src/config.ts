@@ -29,6 +29,8 @@ type Project = {
   demo?: string;
   /** "play" (default) for games; "demo" shows "Live demo" instead. */
   demoKind?: "play" | "demo";
+  /** No demo yet: show the Play button disabled, with a "Coming soon" tooltip. */
+  comingSoon?: boolean;
   skills: string[];
   /** Year it was made, as shown on the card, e.g. "2019". */
   date?: string;
@@ -54,6 +56,7 @@ const content = {
       {
         name: "Strain Contain",
         date: "2026",
+        comingSoon: true,
         description:
           "Arcade-style game where stripes slide across the board. Press a row's key at the right moment to smash the viruses with your petri dishes, but be careful not to smash the lab-grown red cells. It has four difficulty levels, high scores, stats, keyboard and controller support. P2P online mode, Computer versus and local versus mode. Don't forget to browse the themes!",
         skills: ["JavaScript", "Canvas", "Web Audio", "PeerJS"],
@@ -146,6 +149,7 @@ const content = {
       play: "Play",
       demo: "Live demo",
       code: "Code",
+      comingSoon: "Coming soon",
       newTab: "opens in a new tab",
     },
   },
@@ -161,6 +165,7 @@ const content = {
       {
         name: "Strain Contain",
         date: "2026",
+        comingSoon: true,
         description:
           "Jogo estilo arcade em que faixas deslizam pelo tabuleiro. Aperte a tecla da fileira no momento certo para esmagar os vírus com suas placas de Petri, mas cuidado para não esmagar as células vermelhas cultivadas em laboratório. Tem quatro níveis de dificuldade, recordes, estatísticas e suporte a teclado e controle. Modo online P2P, versus contra o computador e versus local. Não deixe de explorar os temas!",
         skills: ["JavaScript", "Canvas", "Web Audio", "PeerJS"],
@@ -253,6 +258,7 @@ const content = {
       play: "Jogar",
       demo: "Ver demo",
       code: "Código",
+      comingSoon: "Em breve",
       newTab: "abre em uma nova aba",
     },
   },
