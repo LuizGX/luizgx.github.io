@@ -52,12 +52,12 @@ const content = {
       "I'm open to new full-time opportunities and collaborations. If you have a question or just want to say hi, feel free to reach out. My inbox is always open.",
     projects: [
       {
-        name: "Stripe Match",
+        name: "Strain Contain",
         description: "Description coming soon.",
         skills: [],
-        image: "stripe-match.png",
-        hoverImage: "stripe-match-hover.webp",
-        imageAlt: "Stripe Match game board with a row of green pieces sliding across the bottom stripe, plus score, lives, speed and combo panels",
+        image: "strain-contain.png",
+        hoverImage: "strain-contain-hover.webp",
+        imageAlt: "Strain Contain game board with a row of green pieces sliding across the bottom stripe, plus score, lives, speed and combo panels",
       },
       {
         name: "Component Library",
@@ -157,12 +157,12 @@ const content = {
       "Estou aberto a novas oportunidades em tempo integral e a colaborações. Se você tiver alguma dúvida ou só quiser dar um oi, fique à vontade para entrar em contato. Minha caixa de entrada está sempre aberta.",
     projects: [
       {
-        name: "Stripe Match",
+        name: "Strain Contain",
         description: "Descrição em breve.",
         skills: [],
-        image: "stripe-match.png",
-        hoverImage: "stripe-match-hover.webp",
-        imageAlt: "Tabuleiro do jogo Stripe Match com uma fileira de peças verdes deslizando pela faixa de baixo, além dos painéis de pontuação, vidas, velocidade e combo",
+        image: "strain-contain.png",
+        hoverImage: "strain-contain-hover.webp",
+        imageAlt: "Tabuleiro do jogo Strain Contain com uma fileira de peças verdes deslizando pela faixa de baixo, além dos painéis de pontuação, vidas, velocidade e combo",
       },
       {
         name: "Biblioteca de Componentes",
