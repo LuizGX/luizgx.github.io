@@ -53,8 +53,10 @@ const content = {
     projects: [
       {
         name: "Strain Contain",
-        description: "Description coming soon.",
-        skills: [],
+        date: "2026",
+        description:
+          "Arcade-style game where stripes slide across the board. Press a row's key at the right moment to smash the viruses with your petri dishes, but be careful not to smash the lab-grown red cells. It has four difficulty levels, high scores, stats, keyboard and controller support. P2P online mode, Computer versus and local versus mode. Don't forget to browse the themes!",
+        skills: ["JavaScript", "Canvas", "Web Audio", "PeerJS"],
         image: "strain-contain.png",
         hoverImage: "strain-contain-hover.webp",
         imageAlt: "Strain Contain game board with two rows of green and red pieces sliding in from the left across the middle stripes, plus score, lives, speed and combo panels",
@@ -158,8 +160,10 @@ const content = {
     projects: [
       {
         name: "Strain Contain",
-        description: "Descrição em breve.",
-        skills: [],
+        date: "2026",
+        description:
+          "Jogo estilo arcade em que faixas deslizam pelo tabuleiro. Aperte a tecla da fileira no momento certo para esmagar os vírus com suas placas de Petri, mas cuidado para não esmagar as células vermelhas cultivadas em laboratório. Tem quatro níveis de dificuldade, recordes, estatísticas e suporte a teclado e controle. Modo online P2P, versus contra o computador e versus local. Não deixe de explorar os temas!",
+        skills: ["JavaScript", "Canvas", "Web Audio", "PeerJS"],
         image: "strain-contain.png",
         hoverImage: "strain-contain-hover.webp",
         imageAlt: "Tabuleiro do jogo Strain Contain com duas fileiras de peças verdes e vermelhas entrando pela esquerda nas faixas do meio, além dos painéis de pontuação, vidas, velocidade e combo",
