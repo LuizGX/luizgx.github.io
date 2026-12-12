@@ -4,6 +4,8 @@ const siteConfig = getConfig(Astro.currentLocale);
 const t = siteConfig.ui;
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
 const projectImages = import.meta.glob<{ default: ImageMetadata }>(
   "../assets/projects/*.{png,jpg,jpeg,webp}",
@@ -12,6 +14,24 @@ const projectImages = import.meta.glob<{ default: ImageMetadata }>(
 const imageFor = (file?: string) =>
   file ? projectImages[`../assets/projects/${file}`]?.default : undefined;
 const hasProjects = siteConfig.projects && siteConfig.projects.length > 0;
+
+// Length of an animated WebP in ms: the sum of its ANMF frame durations.
+// Read at build time so the card can swap back to the still image when the
+// animation ends.
+const animationLength = (file?: string) => {
+  if (!file?.endsWith(".webp")) return undefined;
+  const bytes = readFileSync(join(process.cwd(), "src/assets/projects", file));
+  let total = 0;
+  let pos = 12; // skip the RIFF header
+  while (bytes.length - pos >= 8) {
+    const size = bytes.readUInt32LE(pos + 4);
+    if (bytes.toString("ascii", pos, pos + 4) === "ANMF") {
+      total += bytes.readUIntLE(pos + 8 + 12, 3); // frame duration
+    }
+    pos += 8 + size + (size % 2);
+  }
+  return total || undefined;
+};
 ---
 
 {
@@ -45,6 +65,8 @@ const hasProjects = siteConfig.projects && siteConfig.projects.length > 0;
                   : {};
 
                 const img = imageFor(project.image);
+                const hoverImg = imageFor(project.hoverImage);
+                const hoverLength = animationLength(project.hoverImage);
 
                 return (
                   <div class="group relative">
@@ -76,13 +98,36 @@ const hasProjects = siteConfig.projects && siteConfig.projects.length > 0;
 
                       <div class={img ? "flex flex-col sm:flex-row gap-5 sm:gap-6 md:gap-8" : ""}>
                       {img && (
-                        <Image
-                          src={img}
-                          alt={project.imageAlt ?? project.name}
-                          widths={[240, 360, 480]}
-                          sizes="(min-width: 640px) 180px, 240px"
-                          class="w-[240px] sm:w-[180px] max-w-full h-auto flex-none self-start rounded-lg border border-gray-200 shadow-sm transition-transform duration-300 group-hover:scale-[1.02]"
-                        />
+                        <div class="relative w-[240px] sm:w-[180px] max-w-full flex-none self-start">
+                          <div class="aspect-square overflow-hidden rounded-lg border border-gray-200 shadow-sm transition-transform duration-300 group-hover:scale-[1.02]">
+                            <Image
+                              src={img}
+                              alt={project.imageAlt ?? project.name}
+                              widths={[240, 360, 480]}
+                              sizes="(min-width: 640px) 180px, 240px"
+                              class="block w-full h-full object-cover"
+                            />
+                          </div>
+                          {hoverImg && (
+                            // Fills the thumbnail's square while the card is
+                            // hovered, letterboxed in the game's background
+                            // colour. Served as-is (not run through <Image>)
+                            // so the animation survives; the script below
+                            // plays it once per hover, then fades back to
+                            // the still image.
+                            <img
+                              data-hover-src={hoverImg.src}
+                              data-hover-length={hoverLength}
+                              width={hoverImg.width}
+                              height={hoverImg.height}
+                              alt=""
+                              aria-hidden="true"
+                              decoding="async"
+                              class="pointer-events-none absolute inset-0 z-20 w-full h-full object-contain rounded-lg border border-gray-200 opacity-0 transition-all duration-300 group-hover:scale-[1.02] data-playing:opacity-100 motion-reduce:hidden"
+                              style="background-color: #0b0d2c"
+                            />
+                          )}
+                        </div>
                       )}
                       <div class="space-y-4 min-w-0">
                         <div class="flex flex-wrap sm:flex-nowrap items-start justify-between gap-x-4 gap-y-4">
@@ -175,3 +220,47 @@ const hasProjects = siteConfig.projects && siteConfig.projects.length > 0;
     </section>
   )
 }
+
+<script>
+  // The hover animation plays once (its loop count is 1), so give it a fresh
+  // object URL on each hover: browsers restart an animated image only when
+  // it is decoded again from a new URL. When it ends, fade back to the still
+  // image underneath.
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  document
+    .querySelectorAll<HTMLImageElement>("img[data-hover-src]")
+    .forEach((img) => {
+      const card = img.closest(".group");
+      if (!card || reduceMotion.matches) return;
+      const length = Number(img.dataset.hoverLength) || 0;
+      let blob: Promise<Blob> | undefined;
+      let url: string | undefined;
+      let timer: number | undefined;
+      let hovering = false;
+
+      const stop = () => {
+        clearTimeout(timer);
+        delete img.dataset.playing;
+      };
+
+      card.addEventListener("pointerenter", async (event) => {
+        if ((event as PointerEvent).pointerType !== "mouse") return;
+        hovering = true;
+        blob ??= fetch(img.dataset.hoverSrc!).then((r) => r.blob());
+        const next = URL.createObjectURL(await blob);
+        if (!hovering) return URL.revokeObjectURL(next);
+        if (url) URL.revokeObjectURL(url);
+        url = next;
+        img.src = url;
+        await img.decode().catch(() => {});
+        if (!hovering) return;
+        img.dataset.playing = "";
+        clearTimeout(timer);
+        if (length) timer = window.setTimeout(stop, length);
+      });
+      card.addEventListener("pointerleave", () => {
+        hovering = false;
+        stop();
+      });
+    });
+</script>

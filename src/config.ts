@@ -32,9 +32,12 @@ type Project = {
   skills: string[];
   /** Year it was made, as shown on the card, e.g. "2019". */
   date?: string;
-  /** File name in src/assets/projects/, e.g. "damas-ionic.png". */
+  /** File name in src/assets/projects/, e.g. "damas-ionic.png". Shown as a
+   * square (center-cropped), so 1:1 at 480x480 or larger works best. */
   image?: string;
   imageAlt?: string;
+  /** Animated preview in src/assets/projects/, shown over the image on hover. */
+  hoverImage?: string;
 };
 type Job = { company: string; title: string; dateRange: string; bullets: string[] };
 type School = { school: string; degree: string; dateRange: string; achievements: string[] };
@@ -49,16 +52,24 @@ const content = {
       "I'm open to new full-time opportunities and collaborations. If you have a question or just want to say hi, feel free to reach out. My inbox is always open.",
     projects: [
       {
+        name: "Stripe Match",
+        description: "Description coming soon.",
+        skills: [],
+        image: "stripe-match.png",
+        hoverImage: "stripe-match-hover.webp",
+        imageAlt: "Stripe Match game board with a row of green pieces sliding across the bottom stripe, plus score, lives, speed and combo panels",
+      },
+      {
         name: "Component Library",
         date: "2025",
         description:
-          "Reusable React component library documented in Storybook: buttons, checkboxes, inputs, selects, a dropdown menu and a search input, each with variants and live, editable props. Built to speed up new applications and to practise front-end best practices.",
+          "Reusable React component library documented in Storybook: components, variants and live, editable props. Built to speed up new applications and to practise front-end best practices.",
         link: "https://github.com/LuizGX/component-library",
         demo: "https://luizgx.dev/component-library/",
         demoKind: "demo",
         skills: ["React", "Storybook", "Sass"],
         image: "component-library.png",
-        imageAlt: "Storybook page for the DefaultButton component with its variants and props table",
+        imageAlt: "Component library overview showing text inputs, primary buttons in three states, checkboxes, an actions menu, a select and a search field",
       },
       {
         name: "Checkers Game",
@@ -146,16 +157,24 @@ const content = {
       "Estou aberto a novas oportunidades em tempo integral e a colaborações. Se você tiver alguma dúvida ou só quiser dar um oi, fique à vontade para entrar em contato. Minha caixa de entrada está sempre aberta.",
     projects: [
       {
+        name: "Stripe Match",
+        description: "Descrição em breve.",
+        skills: [],
+        image: "stripe-match.png",
+        hoverImage: "stripe-match-hover.webp",
+        imageAlt: "Tabuleiro do jogo Stripe Match com uma fileira de peças verdes deslizando pela faixa de baixo, além dos painéis de pontuação, vidas, velocidade e combo",
+      },
+      {
         name: "Biblioteca de Componentes",
         date: "2025",
         description:
-          "Biblioteca de componentes React reutilizáveis documentada no Storybook: botões, checkboxes, inputs, selects, menu suspenso e campo de busca, cada um com variações e propriedades editáveis ao vivo. Criada para agilizar novas aplicações e praticar boas práticas de front-end.",
+          "Biblioteca de componentes React reutilizáveis documentada no Storybook: componentes, variações e propriedades editáveis ao vivo. Criada para agilizar novas aplicações e praticar boas práticas de front-end.",
         link: "https://github.com/LuizGX/component-library",
         demo: "https://luizgx.dev/component-library/",
         demoKind: "demo",
         skills: ["React", "Storybook", "Sass"],
         image: "component-library.png",
-        imageAlt: "Página do Storybook do componente DefaultButton com suas variações e tabela de propriedades",
+        imageAlt: "Visão geral da biblioteca de componentes com campos de texto, botões primários em três estados, checkboxes, menu de ações, select e campo de busca",
       },
       {
         name: "Jogo de Damas",
