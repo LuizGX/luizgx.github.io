@@ -62,7 +62,7 @@ const content = {
         skills: ["JavaScript", "Canvas", "Web Audio", "PeerJS"],
         image: "strain-contain.png",
         hoverImage: "strain-contain-hover.webp",
-        imageAlt: "Strain Contain game board with two rows of green and red pieces sliding in from the left across the middle stripes, plus score, lives, speed and combo panels",
+        imageAlt: "Strain Contain game board on a dark metal grid: four rows of petri dishes, with two stripes of green viruses and red cells sliding in across the board from opposite sides, plus score, lives, speed and combo panels",
       },
       {
         name: "Component Library",
@@ -173,7 +173,7 @@ const content = {
         skills: ["JavaScript", "Canvas", "Web Audio", "PeerJS"],
         image: "strain-contain.png",
         hoverImage: "strain-contain-hover.webp",
-        imageAlt: "Tabuleiro do jogo Strain Contain com duas fileiras de peças verdes e vermelhas entrando pela esquerda nas faixas do meio, além dos painéis de pontuação, vidas, velocidade e combo",
+        imageAlt: "Tabuleiro do jogo Strain Contain sobre uma grade de metal escura: quatro fileiras de placas de Petri, com duas faixas de vírus verdes e células vermelhas atravessando o tabuleiro por lados opostos, além dos painéis de pontuação, vidas, velocidade e combo",
       },
       {
         name: "Biblioteca de Componentes",
