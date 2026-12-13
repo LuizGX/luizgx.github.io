@@ -74,6 +74,7 @@ const content = {
         demoKind: "demo",
         skills: ["React", "Storybook", "Sass"],
         image: "component-library.png",
+        hoverImage: "component-library-hover.webp",
         imageAlt: "Component library overview showing text inputs, primary buttons in three states, checkboxes, an actions menu, a select and a search field",
       },
       {
@@ -184,6 +185,7 @@ const content = {
         demoKind: "demo",
         skills: ["React", "Storybook", "Sass"],
         image: "component-library.png",
+        hoverImage: "component-library-hover.webp",
         imageAlt: "Visão geral da biblioteca de componentes com campos de texto, botões primários em três estados, checkboxes, menu de ações, select e campo de busca",
       },
       {
