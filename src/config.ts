@@ -54,6 +54,18 @@ const content = {
       "I'm open to new full-time opportunities and collaborations. If you have a question or just want to say hi, feel free to reach out. My inbox is always open.",
     projects: [
       {
+        name: "Magic Chess",
+        date: "2027",
+        description:
+          "Chess with a deck of cards: spend mana to summon pieces, shield them, curse squares or turn a bishop into a rook, then make your move. Play against an AI with four difficulty levels, build your own 20-card decks, or print the cards and play on a real board. The interface is in Portuguese.",
+        link: "https://github.com/LuizGX/Magic-Chess",
+        demo: "https://luizgx.dev/Magic-Chess/",
+        skills: ["JavaScript", "Web Workers", "SVG"],
+        image: "magic-chess.png",
+        hoverImage: "magic-chess-hover.webp",
+        imageAlt: "Magic Chess board in the middle of a game, with two enchanted knights outlined in gold and a hand of five cards below it",
+      },
+      {
         name: "Strain Contain",
         date: "2026",
         demo: "https://luizgx.dev/strain-contain/",
@@ -164,6 +176,18 @@ const content = {
     contactMessage:
       "Estou aberto a novas oportunidades em tempo integral e a colaborações. Se você tiver alguma dúvida ou só quiser dar um oi, fique à vontade para entrar em contato. Minha caixa de entrada está sempre aberta.",
     projects: [
+      {
+        name: "Magic Chess",
+        date: "2027",
+        description:
+          "Xadrez com um deck de cartas: gaste mana para invocar peças, protegê-las com escudos, amaldiçoar casas ou transformar um bispo em torre, e depois faça seu lance. Jogue contra uma IA com quatro níveis de dificuldade, monte seus próprios decks de 20 cartas ou imprima as cartas para jogar em um tabuleiro de verdade.",
+        link: "https://github.com/LuizGX/Magic-Chess",
+        demo: "https://luizgx.dev/Magic-Chess/",
+        skills: ["JavaScript", "Web Workers", "SVG"],
+        image: "magic-chess.png",
+        hoverImage: "magic-chess-hover.webp",
+        imageAlt: "Tabuleiro do Magic Chess no meio de uma partida, com dois cavalos encantados contornados em dourado e uma mão de cinco cartas embaixo",
+      },
       {
         name: "Strain Contain",
         date: "2026",
